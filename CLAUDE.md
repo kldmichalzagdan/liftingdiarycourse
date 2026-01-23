@@ -12,7 +12,7 @@ This is a **Lifting Diary Course** application built with Next.js 16 (App Router
 
 The `/docs` folder contains project-specific guidelines, patterns, and conventions that must be followed. When working on any feature or component:
 
-1. **First**, search for and read any relevant docs in `/docs` (e.g., `docs/ui.md` for UI components)
+1. **First**, search for and read any relevant docs in `/docs` (e.g., `docs/ui.md` for UI components, `docs/data-fetching.md` for data access)
 2. **Then**, follow the patterns and conventions documented there
 3. **Only then**, proceed with code generation
 
