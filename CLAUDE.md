@@ -6,6 +6,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a **Lifting Diary Course** application built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4. The project is in its initial state, freshly bootstrapped from `create-next-app`.
 
+## ⚠️ IMPORTANT: Documentation First
+
+**Before generating any code, ALWAYS check the `/docs` directory for relevant documentation.**
+
+The `/docs` folder contains project-specific guidelines, patterns, and conventions that must be followed. When working on any feature or component:
+
+1. **First**, search for and read any relevant docs in `/docs` (e.g., `docs/ui.md` for UI components)
+2. **Then**, follow the patterns and conventions documented there
+3. **Only then**, proceed with code generation
+
+This ensures consistency across the codebase and adherence to project-specific standards.
+
 ## Development Commands
 
 ```bash
