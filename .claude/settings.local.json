@@ -16,7 +16,10 @@
       "mcp__neon__run_sql",
       "mcp__neon__get_connection_string",
       "WebSearch",
-      "WebFetch(domain:neon.com)"
+      "WebFetch(domain:neon.com)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run lint)",
+      "Bash(npx shadcn@latest add:*)"
     ]
   }
 }

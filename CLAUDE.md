@@ -106,6 +106,18 @@ export default function Component() {
 
 ## Development Guidelines
 
+### **CRITICAL: Documentation-First Approach**
+
+**ALWAYS refer to the relevant documentation file in the `/docs` directory BEFORE generating any code.**
+
+- The `/docs` directory contains authoritative reference documentation for all libraries, frameworks, and tools used in this project
+- When implementing features or writing code that involves specific technologies (UI components, authentication, routing, etc.), you MUST:
+  1. First read the corresponding documentation file in `/docs` (e.g., `docs/ui.md` for UI components)
+  2. Follow the patterns, examples, and best practices documented there
+  3. Use the exact imports, syntax, and conventions shown in the docs
+- This ensures consistency with the latest API versions and project-specific conventions
+- If documentation doesn't exist for a technology you need, consult official sources and consider adding documentation to `/docs`
+
 ### Adding New Routes
 Create new folders/files in `app/` following Next.js App Router conventions:
 - `app/about/page.tsx` → `/about` route
