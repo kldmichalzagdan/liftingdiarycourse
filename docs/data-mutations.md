@@ -314,6 +314,95 @@ export async function updateWorkout(workoutId: string, data: UpdateWorkoutData) 
 
 ---
 
+## No Server-Side Redirects
+
+**Server actions MUST NOT use `redirect()` from Next.js. All redirects MUST be handled client-side.**
+
+### Rule
+
+The `redirect()` function from `next/navigation` should NOT be called within server actions. Instead, server actions should return a success indicator, and the client component should handle navigation using `useRouter()` after the action resolves.
+
+### Rationale
+
+1. **Better error handling** - Client-side redirects allow proper error handling before navigation
+2. **User feedback** - Enables showing loading states and success messages
+3. **Predictable behavior** - Avoids issues with redirect() throwing errors in server actions
+4. **Testability** - Easier to test server actions that return values instead of redirecting
+
+### WRONG: Using redirect() in Server Action
+
+```tsx
+// actions.ts
+"use server";
+
+import { redirect } from "next/navigation";
+import { createWorkout } from "@/data/workouts";
+
+export async function createWorkoutAction(data: CreateWorkoutInput) {
+  // ... validation and mutation logic
+
+  const workout = await createWorkout(data);
+
+  revalidatePath("/workouts");
+
+  // DON'T DO THIS - No redirect in server actions!
+  redirect("/workouts");
+}
+```
+
+### CORRECT: Client-Side Redirect After Action
+
+```tsx
+// actions.ts
+"use server";
+
+import { createWorkout } from "@/data/workouts";
+import { revalidatePath } from "next/cache";
+
+export async function createWorkoutAction(data: CreateWorkoutInput) {
+  // ... validation logic
+
+  const workout = await createWorkout(data);
+
+  revalidatePath("/workouts");
+
+  // Return success with data - let client handle redirect
+  return { success: true, data: workout };
+}
+```
+
+```tsx
+// component.tsx
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useTransition } from "react";
+import { createWorkoutAction } from "./actions";
+
+export function WorkoutForm() {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+
+  const handleSubmit = async (data: FormData) => {
+    startTransition(async () => {
+      const result = await createWorkoutAction(data);
+
+      if (result.success) {
+        // Handle redirect on client side after successful action
+        router.push("/workouts");
+      } else {
+        // Handle errors
+        setErrors(result.error);
+      }
+    });
+  };
+
+  // ... rest of component
+}
+```
+
+---
+
 ## Complete Example
 
 ### Data Layer (`/data/workouts.ts`)
@@ -498,5 +587,6 @@ export async function deleteWorkoutAction(data: DeleteWorkoutInput) {
 | Use Drizzle ORM | **MANDATORY** |
 | No raw SQL | **MANDATORY** |
 | User ownership verification on all mutations | **MANDATORY** |
+| No `redirect()` in server actions (use client-side redirects) | **MANDATORY** |
 
 **Failure to follow these guidelines will result in security vulnerabilities and architectural inconsistencies.**

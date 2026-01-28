@@ -75,3 +75,22 @@ export async function getWorkoutsForUser(
 
   return result;
 }
+
+interface CreateWorkoutData {
+  name: string;
+  startedAt: Date;
+  userId: string;
+}
+
+export async function createWorkout(data: CreateWorkoutData) {
+  const [workout] = await db
+    .insert(workouts)
+    .values({
+      name: data.name,
+      userId: data.userId,
+      startedAt: data.startedAt,
+    })
+    .returning();
+
+  return workout;
+}
